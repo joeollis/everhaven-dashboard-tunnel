@@ -19,12 +19,12 @@
 <img class="owl" src="art/owl-doorkeeper.png" width="150" height="150" alt="">
 <div class="secret-copy">
 <p class="pill" id="live-pill" data-state="checking"><span class="pdot" aria-hidden="true"></span><span id="live-pill-text">Checking the hidden server…</span></p>
-<h1 id="secret-title">Psst. You’re inside a website that doesn’t exist on the internet.</h1>
-<p class="secret-sub">You got in with a one-time key from LayerV. Everything on this page is hidden from everyone else:</p>
+<h1 id="secret-title">Closed to the internet. Open to you.</h1>
+<p class="secret-sub">You’re at <strong>dashboard.everhavencapital.com</strong>, the address where every port just timed out. LayerV let you in after you confirmed your email. For everyone else, all of this is still out of reach:</p>
 <ul class="hidden-list">
 <li><strong>This whole website</strong><span>every page, button and chart</span></li>
 <li><strong>Its data files</strong><span>the CSV, Markdown and JSON below</span></li>
-<li><strong>The server itself</strong><span>no open web ports, no public address</span></li>
+<li><strong>The server itself</strong><span>no open ports, anywhere</span></li>
 </ul>
 </div>
 </div>
@@ -40,8 +40,8 @@
 <p class="property">84 apartments · Raleigh, North Carolina · Acquired 2023</p>
 </div>
 <div class="for">
-<span class="stamp">Opened with your key</span>
-<p>Prepared for <strong>Maya Chen</strong><br><span>Investor · simulated sign-in</span></p>
+<span class="stamp">Email confirmed</span>
+<p>Prepared for <strong>you</strong><br><span>Investor · let in by LayerV</span></p>
 </div>
 </header>
 
@@ -91,7 +91,7 @@
 </section>
 
 <section class="card" aria-labelledby="position-title">
-<h3 id="position-title">Maya’s position</h3>
+<h3 id="position-title">Your position</h3>
 <dl class="position">
 <div><dt>Contributed capital</dt><dd>$250,000</dd></div>
 <div><dt>Share of investor equity</dt><dd>3.125%</dd></div>
@@ -108,14 +108,12 @@
 <img src="art/step-03-open.png" width="88" height="88" alt="">
 <div>
 <h3 id="dl-title">Take it with you</h3>
-<p>These files come through the same hidden connection. Once saved, they’re yours to keep, even after your pass ends.</p>
+<p>These files come through the same hidden connection. Once saved, they’re yours to keep, even after your visit ends.</p>
 <div class="downloads">
 <button class="button" id="download-csv" type="button">Data (CSV) ↓</button>
 <button class="button" id="download-report" type="button">Report (Markdown) ↓</button>
-<button class="button ghost" id="read-report" type="button">Peek at the JSON</button>
 </div>
 <p id="report-status" class="fine" role="status"></p>
-<pre id="report-json" class="json" hidden></pre>
 </div>
 </section>
 </article>
@@ -123,19 +121,29 @@
 <section class="proof" aria-labelledby="checks-title">
 <div class="proof-head">
 <div>
-<h2 id="checks-title">Is the door still open?</h2>
-<p>Each check is a fresh request to the hidden server, through LayerV. We check when you arrive and again after about two minutes, when a demo pass ends.</p>
+<h2 id="checks-title">Scan it again. Right now.</h2>
+<p>Keep this page open and run the same scan. Still nothing: LayerV opened the door for your network only. Every scanner outside it still sees nothing.</p>
 </div>
-<button id="verify-session" class="button" type="button">Check now ↻</button>
+<a class="button" href="https://dnschecker.org/port-scanner.php?query=dashboard.everhavencapital.com&amp;ptype=server" target="_blank" rel="noopener noreferrer">Scan it again ↗</a>
 </div>
-<p id="session-result" role="status">Checking this visit’s connection…</p>
+<div class="door" id="door" data-state="checking">
+<p class="door-title" id="door-title">Is the door still open for you?</p>
+<p id="session-result" role="status">Checking…</p>
+<p class="fine">We ask the hidden server once a minute, through LayerV. When your visit ends, it stops answering you too.</p>
+<div class="door-end" id="door-end" hidden>
+<p class="door-big">Closed to you too.</p>
+<p>Your visit is over. No lingering access and nothing left open. To come back, you go through LayerV again.</p>
+<a class="button" href="https://qurl.link/aegpksbcdorb35e7sifvkhtjxbowoucm2zytyii23mfjax7iqb6spuejxbzq" rel="noreferrer">Come back in</a>
+</div>
+<button id="verify-session" class="text-button" type="button">Check now ↻</button>
 <ol id="access-checks" aria-live="polite"><li>No check completed yet.</li></ol>
 <p id="visit-elapsed" class="fine" aria-live="off">You’ve been inside for 0:00</p>
+</div>
 </section>
 
 <footer class="foot">
-<p>Everhaven Capital, Harbor House, Maya Chen and every number here are made up. The hiding is real.</p>
-<p><a href="https://everhavencapital.com/" rel="noreferrer">Back to the demo</a> · <a href="https://everhavencapital.com/protect-a-resource/" rel="noreferrer">Hide your own app with LayerV</a> · <a href="https://everhavencapital.com/agent.md" rel="noreferrer">For AI agents</a> · <a href="stress/">Traffic test (downloads 100 MiB)</a></p>
+<p>Everhaven Capital, Harbor House and every number here are made up. The closed ports and the email check are real.</p>
+<p><a href="https://everhavencapital.com/" rel="noreferrer">Back to the demo</a> · <a href="https://everhavencapital.com/protect-a-resource/" rel="noreferrer">Hide your own app with LayerV</a> · <a href="https://everhavencapital.com/agent.md" rel="noreferrer">For AI agents</a></p>
 </footer>
 </main>
 </body>

@@ -112,3 +112,12 @@ main{padding:40px 0 56px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .kpis,.grid{align-items:start}
+
+/* v11: the door */
+.door{margin-top:16px;padding:20px;border:1px solid var(--line,#DDE2DC);border-radius:12px;background:#fff}
+.door[data-state=open]{border-color:#3E8E63}
+.door[data-state=closed]{border-color:#C8452B}
+.door-title{font-weight:700;font-size:18px;margin:0 0 4px}
+.door-end{margin:16px 0;padding:16px;border-radius:8px;background:#FBEDEA}
+.door-big{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;color:#A3341F}
+.door .text-button{background:none;border:0;padding:0;margin:8px 0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
