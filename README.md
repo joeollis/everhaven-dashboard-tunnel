@@ -1,6 +1,6 @@
 # Everhaven private dashboard
 
-A fictional operations dashboard served on DigitalOcean through LayerV. The public demo case study is a separate Netlify deployment in `joeollis/everhavencapital`.
+A protected demonstration page served on DigitalOcean through LayerV. The public demo case study is a separate Netlify deployment in `joeollis/everhavencapital`.
 
 ## Active deployment (since 2026-11-04)
 
@@ -47,8 +47,8 @@ The previous Docker deployments live in `/opt/everhaven-tunnel`: `compose.enterp
 
 ## Demo content and validation
 
-Everhaven Ops shows fictional finances, deals and activity. Its admin controls are disabled. A fresh request to `healthz` checks the protected origin on arrival, every minute and on demand. A connection failure is not proof of expiry; checks continue and can recover. `check_protected_access` is the optional read-only WebMCP tool.
+The page makes the real domain, private access and independent outside scan the focus. A curved arrow points toward the address bar on desktop; mobile keeps the text cue. The page contains no sample business data. Access rules describe this demo’s verified-email entry, scope to this application, and the publisher’s configurable policy. No session duration or expiry countdown is invented. A fresh request to `healthz` checks the protected origin on arrival, every minute and on demand. A connection failure is not proof of expiry; checks continue and can recover. `check_protected_access` is the optional read-only WebMCP tool.
 
-The public case study contains an explicitly requested screenshot of the fictional dashboard. Keep application source and the earlier `report.md`, `report.json` and `report.csv` downloads out of Netlify's public directory.
+The public case study contains an explicitly requested screenshot of the protected page heading; it excludes connection results and is not evidence of an admitted session. Keep application source and the earlier `report.md`, `report.json` and `report.csv` downloads out of Netlify's public directory.
 
 Run `node --test tests/*.cjs`, `node --check dashboard/app.js` and `git diff --check` before updating the server checkout. Nginx serves the files directly; no connector restart or account change is needed for content updates.

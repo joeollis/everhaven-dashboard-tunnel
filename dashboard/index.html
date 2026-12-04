@@ -3,93 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Everhaven Ops — internal dashboard (LayerV demo)</title>
+<title>A real domain. Private access. · LayerV demo</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261203-demo">
-<script src="app.js?v=20261203-demo" defer></script>
+<link rel="icon" href="layerv-favicon.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="styles.css?v=20261203-domain">
+<script src="app.js?v=20261203-domain" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the dashboard</a>
-
-<section class="secret" aria-labelledby="secret-title">
-<div class="wrap secret-inner">
-<div class="secret-copy">
-<p class="demo-brand"><a href="https://layerv.ai/" aria-label="LayerV home"><img src="layerv-wordmark-ink.svg" width="124" height="27" alt="LayerV"></a><span>Demo case study</span></p>
-<p class="pill" id="live-pill" data-state="checking"><span class="pdot" aria-hidden="true"></span><span id="live-pill-text">Checking the hidden server…</span></p>
-<h1 id="secret-title">You’re inside the private dashboard.</h1>
-<p class="secret-sub">This is Everhaven’s internal dashboard at <strong>dashboard.everhavencapital.com</strong>. Keep it open and check what an outside scanner can see.</p>
-<a class="button" href="https://dnschecker.org/port-scanner.php?query=dashboard.everhavencapital.com&amp;ptype=server" target="_blank" rel="noopener noreferrer" aria-describedby="scanner-help">Open scanner again</a>
-<p class="fine" id="scanner-help">Click <strong>Check</strong> on the scanner page. Look for <strong>“Timed-Out”</strong> on every port, even while the dashboard is open.</p>
-</div>
-</div>
-</section>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="https://layerv.ai/" aria-label="LayerV home"><img src="layerv-wordmark-ink.svg" width="124" height="27" alt="LayerV"></a>
+<span class="case-label">Demo case study</span><span class="header-note">Protected application</span>
+</div></header>
 <main class="wrap" id="main">
-<header class="ops-head">
-<div>
-<p class="eyebrow">Everhaven Ops · Internal</p>
-<h2>Operations dashboard</h2>
-</div>
-<p class="ops-user">Signed in with your email</p>
-</header>
-
-<div class="kpis">
-<section class="kpi"><h3>Cash on hand</h3><p class="big">$1.86M</p><p class="note">Across 3 operating accounts</p></section>
-<section class="kpi"><h3>Open deals</h3><p class="big">12</p><p class="note">$4.2M in the pipeline</p></section>
-<section class="kpi"><h3>Support tickets</h3><p class="big">7</p><p class="note">2 waiting on us</p></section>
-<section class="kpi ok"><h3>Systems</h3><p class="big">All green</p><p class="note">Backups ran at 2:00 AM</p></section>
-</div>
-
-<div class="grid">
-<section class="card" aria-labelledby="pipe-title">
-<h3 id="pipe-title">Deal pipeline</h3>
-<table class="table">
-<thead><tr><th scope="col">Deal</th><th scope="col">Size</th><th scope="col">Stage</th></tr></thead>
-<tbody>
-<tr><th scope="row">Harbor House refinance</th><td>$1.20M</td><td><span class="tag go">Closing</span></td></tr>
-<tr><th scope="row">Riverside Lofts</th><td>$1.60M</td><td><span class="tag">Letter of intent</span></td></tr>
-<tr><th scope="row">Pine Street duplexes</th><td>$850K</td><td><span class="tag">Due diligence</span></td></tr>
-<tr><th scope="row">Oak Commons</th><td>$560K</td><td><span class="tag new">New</span></td></tr>
-</tbody>
-</table>
+<section class="hero" aria-labelledby="title">
+<svg class="address-arrow" viewBox="0 0 190 150" aria-hidden="true" focusable="false"><path class="arrow-line" pathLength="1" d="M166 142C175 100 149 83 112 77S64 49 91 9"/><path class="arrow-head" d="M73 16L91 9L94 29"/></svg>
+<p class="address-cue">Look at your address bar.</p>
+<p class="domain">dashboard.<wbr>everhavencapital.com</p>
+<h1 id="title">You’re in.<br>This page still isn’t public.</h1>
+<p class="intro">Keep this page open. Now scan that same address.</p>
 </section>
-
-<section class="card" aria-labelledby="act-title">
-<h3 id="act-title">Recent activity</h3>
-<ul class="activity">
-<li><time>9:42 AM</time><span>Wire of $48,000 approved by Finance</span></li>
-<li><time>9:15 AM</time><span>New team member added to Operations</span></li>
-<li><time>8:50 AM</time><span>Customer list exported (412 rows)</span></li>
-<li><time>8:12 AM</time><span>Admin password reset for IT</span></li>
-</ul>
+<div class="comparison">
+<section class="connection" id="door" data-state="checking" aria-labelledby="live-pill-text">
+<p class="eyebrow">Your connection</p>
+<h2 id="live-pill" data-state="checking"><span class="status-dot" aria-hidden="true"></span><span id="live-pill-text">Checking access…</span></h2>
+<p id="session-result" role="status">Contacting the protected server…</p>
+<button id="verify-session" class="text-button" type="button">Check my connection again</button>
+<div id="door-end" hidden><a href="https://qurl.link/aegpksbcdorb35e7sifvkhtjxbowoucm2zytyii23mfjax7iqb6spuejxbzq" rel="noreferrer">Get fresh demo access</a></div>
+</section>
+<section class="outside" aria-labelledby="scan-title">
+<p class="eyebrow">The outside view</p>
+<h2 id="scan-title">Try the same address.</h2>
+<p>Open the scanner and click <strong>Check</strong>. Look for <strong>“Timed-Out”</strong> on every port, while this page stays open.</p>
+<a class="button" href="https://dnschecker.org/port-scanner.php?query=dashboard.everhavencapital.com&amp;ptype=server" target="_blank" rel="noopener noreferrer" aria-describedby="scanner-help">Open outside scanner</a>
+<p class="fine" id="scanner-help">Independent scan by dnschecker.org · Opens a new tab</p>
 </section>
 </div>
-
-<section class="card admin" aria-labelledby="admin-title">
-<h3 id="admin-title">Admin</h3>
-<p>The buttons attackers go looking for. Turned off in this demo.</p>
-<div class="admin-actions">
-<button class="button" type="button" disabled>Approve wires</button>
-<button class="button" type="button" disabled>Manage users</button>
-<button class="button" type="button" disabled>Export customer list</button>
-</div>
+<section class="access-rules" aria-labelledby="rules-title">
+<h2 id="rules-title">Access with rules.</h2>
+<dl class="rules">
+<div><dt>Entry to this demo</dt><dd><strong>Verified email</strong><span>Anyone who verifies an email can try this page. LayerV receives that email.</span></dd></div>
+<div><dt>What access covers</dt><dd><strong>This application</strong><span>The access link opens this app. It doesn’t give access to the server’s other services.</span></dd></div>
+<div><dt>For your own application</dt><dd><strong>You decide who gets in</strong><span>Invite specific people or approve access requests. Keep your app’s existing sign-in.</span></dd></div>
+</dl>
 </section>
-
-<section class="door" id="door" data-state="checking" aria-labelledby="door-title">
-<p class="door-title" id="door-title">Live check</p>
-<p id="session-result" role="status">Asking the hidden server…</p>
-<div class="door-end" id="door-end" hidden>
-<p class="door-big">Can’t reach the dashboard right now.</p>
-<a class="button" href="https://qurl.link/aegpksbcdorb35e7sifvkhtjxbowoucm2zytyii23mfjax7iqb6spuejxbzq" rel="noreferrer">Come back in</a>
-</div>
-<p class="fine"><button id="verify-session" class="text-button" type="button">Check now ↻</button> · <span id="visit-elapsed">Inside for 0:00</span></p>
-</section>
-
 <footer class="foot">
-<p>A demo case study powered by <a href="https://layerv.ai/">LayerV</a>. Everhaven and every number here are fictional. The access controls are real.</p>
-<p><a href="https://everhavencapital.com/" rel="noreferrer">Back to the demo</a> · <a href="https://everhavencapital.com/protect-a-resource/" rel="noreferrer">Hide your own dashboard</a> · <a href="https://everhavencapital.com/agent.md" rel="noreferrer">For AI agents</a></p>
+<p class="powered">A demo case study powered by <a class="brand" href="https://layerv.ai/" aria-label="LayerV home"><img src="layerv-wordmark-ink.svg" width="110" height="24" alt="LayerV"></a></p>
+<p><a href="https://everhavencapital.com/">Back to the demo</a><a href="https://everhavencapital.com/protect-a-resource/">Set access rules for your app</a></p>
 </footer>
 </main>
 </body>
