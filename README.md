@@ -4,7 +4,7 @@ A protected demonstration page served on DigitalOcean through LayerV. The public
 
 ## Active deployment (since 2026-11-04)
 
-The original deployment used **qURL CLI 3.6.1** directly on the droplet, under the personal production account `joeollis@clearcap.consulting` (managed at https://layerv.ai/login/). Check the installed version before any CLI maintenance; updating dashboard files does not require changing the connector or its identity.
+The original deployment used qURL CLI 3.6.1 directly on the droplet, under the personal production account `joeollis@clearcap.consulting` (managed at https://layerv.ai/login/). On **3 December 2026**, the installed CLI and running connector were upgraded to **4.8.0**. Check the installed version before any CLI maintenance; updating dashboard files does not require changing the connector or its identity.
 
 - **Origin:** the host's Nginx serves `/srv/everhaven/dashboard` (a clone of this repo) on **127.0.0.1:8080 only**, using `nginx.conf` with its root rewritten. No public listener.
 - **Publishing:** `qurl publish http://127.0.0.1:8080 --id everhaven-dashboard` → private tunnel resource, CRID `aegpksbcdorb35e7sifvkhtjxbowoucm2zytyii23mfjax7iqb6spuejxbzq`.
@@ -26,7 +26,13 @@ read -rsp 'Account key: ' K; echo; printf %s "$K" | qurl login; unset K   # logi
 qurl publish http://127.0.0.1:8080 --id everhaven-dashboard
 ```
 
-Run `qurl login` before the first `qurl publish`. Publishing first silently creates an anonymous device identity, and `login` will then refuse to switch accounts.
+The original installation used an account-key login before publication. Do not repeat that step on this existing deployment. The current new-server guide creates an identity automatically and needs no account or API key for private email invitations; optional account linking preserves that identity.
+
+### Connector upgrade verified 3 December 2026
+
+Installed the official `qurl_4.8.0_linux_amd64.deb` after checking its release SHA-256 (`5faf899d077737214ff066df75bc36f9c97d969661a7bde1f74950fa08d5b1d2`), then ran `qurl start` on the existing CRID to refresh the native job. At `2026-12-04T03:23:59Z`, the actual running process reported 4.8.0 and job version `6/4.8.0`. Its state remained `/root/.local/state/qurl/connector-v2`; no identity files were moved, copied or deleted. The old and new verified packages are retained in `/root/qurl-upgrade-20261203/`.
+
+The original resource remained serving with `private: true` and `email_capture` policy version 1. Nginx returned `everhaven-private-origin` on loopback only. The consumer entry retained the verified dashboard hostname. Outside requests received no application content. This upgrade check did not repeat new-recipient enrollment, an admitted browser visit or a server reboot; see [the dated evidence](https://everhavencapital.com/protection-evidence.md).
 
 ### Operations
 
@@ -34,7 +40,7 @@ Run `qurl login` before the first `qurl publish`. Publishing first silently crea
 qurl status <CRID>                      # want Desired: on / Observed: serving
 qurl whoami                             # owner should be the personal account
 systemctl --user restart ai.layerv.qurl.share-daemon.service
-cd /srv/everhaven && git pull           # update dashboard content (Nginx serves it live)
+cd /srv/everhaven && git diff --quiet && git diff --cached --quiet && git pull --ff-only origin main
 ```
 
 ### Retired deployments (kept on disk for rollback only)
