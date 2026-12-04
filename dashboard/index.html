@@ -3,139 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Harbor House investor report — LayerV demo</title>
+<title>Everhaven Ops — internal dashboard (LayerV demo)</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<link rel="alternate" type="text/markdown" href="report.md" title="Investment report">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261203-demo">
+<script src="app.js?v=20261203-demo" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the report</a>
+<a class="skip" href="#main">Skip to the dashboard</a>
 
 <section class="secret" aria-labelledby="secret-title">
 <div class="wrap secret-inner">
-<img class="owl" src="art/owl-doorkeeper.png" width="150" height="150" alt="">
 <div class="secret-copy">
+<p class="demo-brand"><a href="https://layerv.ai/" aria-label="LayerV home"><img src="layerv-wordmark-ink.svg" width="124" height="27" alt="LayerV"></a><span>Demo case study</span></p>
 <p class="pill" id="live-pill" data-state="checking"><span class="pdot" aria-hidden="true"></span><span id="live-pill-text">Checking the hidden server…</span></p>
-<h1 id="secret-title">Psst. You’re inside a website that doesn’t exist on the internet.</h1>
-<p class="secret-sub">You got in with a one-time key from LayerV. Everything on this page is hidden from everyone else:</p>
-<ul class="hidden-list">
-<li><strong>This whole website</strong><span>every page, button and chart</span></li>
-<li><strong>Its data files</strong><span>the CSV, Markdown and JSON below</span></li>
-<li><strong>The server itself</strong><span>no open web ports, no public address</span></li>
-</ul>
+<h1 id="secret-title">You’re inside the private dashboard.</h1>
+<p class="secret-sub">This is Everhaven’s internal dashboard at <strong>dashboard.everhavencapital.com</strong>. Keep it open and check what an outside scanner can see.</p>
+<a class="button" href="https://dnschecker.org/port-scanner.php?query=dashboard.everhavencapital.com&amp;ptype=server" target="_blank" rel="noopener noreferrer" aria-describedby="scanner-help">Open scanner again</a>
+<p class="fine" id="scanner-help">Click <strong>Check</strong> on the scanner page. Look for <strong>“Timed-Out”</strong> on every port, even while the dashboard is open.</p>
 </div>
 </div>
 </section>
 
 <main class="wrap" id="main">
-<article class="report" aria-labelledby="title">
-<header class="report-head">
+<header class="ops-head">
 <div>
-<p class="eyebrow">Everhaven Capital · Investor relations</p>
-<h2 id="title">Harbor House</h2>
-<p class="subtitle">Quarterly investment report · Q2 2026</p>
-<p class="property">84 apartments · Raleigh, North Carolina · Acquired 2023</p>
+<p class="eyebrow">Everhaven Ops · Internal</p>
+<h2>Operations dashboard</h2>
 </div>
-<div class="for">
-<span class="stamp">Opened with your key</span>
-<p>Prepared for <strong>Maya Chen</strong><br><span>Investor · simulated sign-in</span></p>
-</div>
+<p class="ops-user">Signed in with your email</p>
 </header>
 
 <div class="kpis">
-<section class="kpi" aria-labelledby="occ-title">
-<h3 id="occ-title">Occupancy</h3>
-<p class="big">95.2%</p>
-<p class="note">80 of 84 apartments leased</p>
-<div class="units" role="img" aria-label="80 of 84 apartments leased"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-</section>
-<section class="kpi" aria-labelledby="noi-title">
-<h3 id="noi-title">Net operating income</h3>
-<p class="big">$288,000</p>
-<p class="note">For the three months ended June 30</p>
-</section>
-<section class="kpi gold" aria-labelledby="dist-title">
-<h3 id="dist-title">Your distribution</h3>
-<p class="big">$3,750</p>
-<p class="note">Paid July 15, 2026 · illustrative</p>
-</section>
+<section class="kpi"><h3>Cash on hand</h3><p class="big">$1.86M</p><p class="note">Across 3 operating accounts</p></section>
+<section class="kpi"><h3>Open deals</h3><p class="big">12</p><p class="note">$4.2M in the pipeline</p></section>
+<section class="kpi"><h3>Support tickets</h3><p class="big">7</p><p class="note">2 waiting on us</p></section>
+<section class="kpi ok"><h3>Systems</h3><p class="big">All green</p><p class="note">Backups ran at 2:00 AM</p></section>
 </div>
 
 <div class="grid">
-<section class="card" aria-labelledby="cash-title">
-<h3 id="cash-title">The quarter in dollars</h3>
-<ul class="bars" aria-hidden="true">
-<li><span>Rental &amp; other income</span><b class="w1"></b><em>$486,000</em></li>
-<li class="neg"><span>Operating expenses</span><b class="w2"></b><em>−$198,000</em></li>
-<li class="sub"><span>Net operating income</span><b class="w3"></b><em>$288,000</em></li>
-<li class="neg"><span>Debt service</span><b class="w4"></b><em>−$132,000</em></li>
-<li class="neg"><span>Capital reserve</span><b class="w5"></b><em>−$36,000</em></li>
-<li class="total"><span>Investor distributions</span><b class="w6"></b><em>$120,000</em></li>
-</ul>
-<table class="sr-only">
-<caption>Property cash flow · Q2 2026 · USD</caption>
-<thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
+<section class="card" aria-labelledby="pipe-title">
+<h3 id="pipe-title">Deal pipeline</h3>
+<table class="table">
+<thead><tr><th scope="col">Deal</th><th scope="col">Size</th><th scope="col">Stage</th></tr></thead>
 <tbody>
-<tr><th scope="row">Rental &amp; other income</th><td>$486,000</td></tr>
-<tr><th scope="row">Operating expenses</th><td>($198,000)</td></tr>
-<tr><th scope="row">Net operating income</th><td>$288,000</td></tr>
-<tr><th scope="row">Debt service</th><td>($132,000)</td></tr>
-<tr><th scope="row">Capital reserve contribution</th><td>($36,000)</td></tr>
+<tr><th scope="row">Harbor House refinance</th><td>$1.20M</td><td><span class="tag go">Closing</span></td></tr>
+<tr><th scope="row">Riverside Lofts</th><td>$1.60M</td><td><span class="tag">Letter of intent</span></td></tr>
+<tr><th scope="row">Pine Street duplexes</th><td>$850K</td><td><span class="tag">Due diligence</span></td></tr>
+<tr><th scope="row">Oak Commons</th><td>$560K</td><td><span class="tag new">New</span></td></tr>
 </tbody>
-<tfoot><tr><th scope="row">Total investor distributions</th><td>$120,000</td></tr></tfoot>
 </table>
-<p class="fine">Simplified cash-flow illustration. Net operating income is before debt service and capital reserves.</p>
 </section>
 
-<section class="card" aria-labelledby="position-title">
-<h3 id="position-title">Maya’s position</h3>
-<dl class="position">
-<div><dt>Contributed capital</dt><dd>$250,000</dd></div>
-<div><dt>Share of investor equity</dt><dd>3.125%</dd></div>
-<div class="hl"><dt>Quarterly distribution</dt><dd>$3,750</dd></div>
-</dl>
-<p class="fine">$250,000 of $8,000,000 investor equity. $120,000 × 3.125% = $3,750. No preferred return, promote or return of capital is modeled.</p>
-<h4>Manager’s update</h4>
-<p>Leasing ended the quarter at 80 occupied apartments. Four vacant units are being marketed. The property set aside $36,000 for planned exterior maintenance.</p>
-<p>Next quarter: lease the remaining units and finish the maintenance work. Future distributions are not guaranteed.</p>
+<section class="card" aria-labelledby="act-title">
+<h3 id="act-title">Recent activity</h3>
+<ul class="activity">
+<li><time>9:42 AM</time><span>Wire of $48,000 approved by Finance</span></li>
+<li><time>9:15 AM</time><span>New team member added to Operations</span></li>
+<li><time>8:50 AM</time><span>Customer list exported (412 rows)</span></li>
+<li><time>8:12 AM</time><span>Admin password reset for IT</span></li>
+</ul>
 </section>
 </div>
 
-<section class="card takeaway" aria-labelledby="dl-title">
-<img src="art/step-03-open.png" width="88" height="88" alt="">
-<div>
-<h3 id="dl-title">Take it with you</h3>
-<p>These files come through the same hidden connection. Once saved, they’re yours to keep, even after your pass ends.</p>
-<div class="downloads">
-<button class="button" id="download-csv" type="button">Data (CSV) ↓</button>
-<button class="button" id="download-report" type="button">Report (Markdown) ↓</button>
-<button class="button ghost" id="read-report" type="button">Peek at the JSON</button>
-</div>
-<p id="report-status" class="fine" role="status"></p>
-<pre id="report-json" class="json" hidden></pre>
+<section class="card admin" aria-labelledby="admin-title">
+<h3 id="admin-title">Admin</h3>
+<p>The buttons attackers go looking for. Turned off in this demo.</p>
+<div class="admin-actions">
+<button class="button" type="button" disabled>Approve wires</button>
+<button class="button" type="button" disabled>Manage users</button>
+<button class="button" type="button" disabled>Export customer list</button>
 </div>
 </section>
-</article>
 
-<section class="proof" aria-labelledby="checks-title">
-<div class="proof-head">
-<div>
-<h2 id="checks-title">Is the door still open?</h2>
-<p>Each check is a fresh request to the hidden server, through LayerV. We check when you arrive and again after about two minutes, when a demo pass ends.</p>
+<section class="door" id="door" data-state="checking" aria-labelledby="door-title">
+<p class="door-title" id="door-title">Live check</p>
+<p id="session-result" role="status">Asking the hidden server…</p>
+<div class="door-end" id="door-end" hidden>
+<p class="door-big">Can’t reach the dashboard right now.</p>
+<a class="button" href="https://qurl.link/aegpksbcdorb35e7sifvkhtjxbowoucm2zytyii23mfjax7iqb6spuejxbzq" rel="noreferrer">Come back in</a>
 </div>
-<button id="verify-session" class="button" type="button">Check now ↻</button>
-</div>
-<p id="session-result" role="status">Checking this visit’s connection…</p>
-<ol id="access-checks" aria-live="polite"><li>No check completed yet.</li></ol>
-<p id="visit-elapsed" class="fine" aria-live="off">You’ve been inside for 0:00</p>
+<p class="fine"><button id="verify-session" class="text-button" type="button">Check now ↻</button> · <span id="visit-elapsed">Inside for 0:00</span></p>
 </section>
 
 <footer class="foot">
-<p>Everhaven Capital, Harbor House, Maya Chen and every number here are made up. The hiding is real.</p>
-<p><a href="https://everhavencapital.com/" rel="noreferrer">Back to the demo</a> · <a href="https://everhavencapital.com/protect-a-resource/" rel="noreferrer">Hide your own app with LayerV</a> · <a href="https://everhavencapital.com/agent.md" rel="noreferrer">For AI agents</a> · <a href="stress/">Traffic test (downloads 100 MiB)</a></p>
+<p>A demo case study powered by <a href="https://layerv.ai/">LayerV</a>. Everhaven and every number here are fictional. The access controls are real.</p>
+<p><a href="https://everhavencapital.com/" rel="noreferrer">Back to the demo</a> · <a href="https://everhavencapital.com/protect-a-resource/" rel="noreferrer">Hide your own dashboard</a> · <a href="https://everhavencapital.com/agent.md" rel="noreferrer">For AI agents</a></p>
 </footer>
 </main>
 </body>

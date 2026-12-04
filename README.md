@@ -1,17 +1,19 @@
 # Everhaven private dashboard
 
-A fictional real estate investment report served on DigitalOcean through an outbound LayerV connector. The public landing page is a separate Netlify deployment in `joeollis/everhavencapital`.
+A fictional operations dashboard served on DigitalOcean through LayerV. The public demo case study is a separate Netlify deployment in `joeollis/everhavencapital`.
 
 ## Active deployment (since 2026-11-04)
 
-The dashboard is published with the **qURL CLI 3.6.1** directly on the droplet, under the personal production account `joeollis@clearcap.consulting` (managed at dashboard.layerv.ai).
+The original deployment used **qURL CLI 3.6.1** directly on the droplet, under the personal production account `joeollis@clearcap.consulting` (managed at https://layerv.ai/login/). Check the installed version before any CLI maintenance; updating dashboard files does not require changing the connector or its identity.
 
 - **Origin:** the host's Nginx serves `/srv/everhaven/dashboard` (a clone of this repo) on **127.0.0.1:8080 only**, using `nginx.conf` with its root rewritten. No public listener.
 - **Publishing:** `qurl publish http://127.0.0.1:8080 --id everhaven-dashboard` → private tunnel resource, CRID `aegpksbcdorb35e7sifvkhtjxbowoucm2zytyii23mfjax7iqb6spuejxbzq`.
 - **Supervision:** the CLI's native background service, the systemd user unit `ai.layerv.qurl.share-daemon.service` for root, enabled, with `loginctl enable-linger root` so it starts at boot.
-- **Public site:** Netlify mints one-minute, single-use links for that CRID with an API key from the same account (owners may share their own resources).
+- **Public site:** the homepage opens `https://qurl.link/aegpksbcdorb35e7sifvkhtjxbowoucm2zytyii23mfjax7iqb6spuejxbzq`. The resource has private `email_capture` access: anyone who verifies an email may try the demo. LayerV receives that email. Do not use the older Netlify link-minting function for this policy.
 
-### Set up from scratch
+### Historical installation (November 2026)
+
+The commands below record the original setup; they are not the current installation guide. For a new installation, use [the current server guide](https://everhavencapital.com/protect-a-resource/). Preserve the existing qURL identity and state.
 
 ```sh
 apt-get install -y nginx curl
@@ -39,12 +41,14 @@ cd /srv/everhaven && git pull           # update dashboard content (Nginx serves
 
 The previous Docker deployments live in `/opt/everhaven-tunnel`: `compose.enterprise.yaml` (qurl v2.6.0 on the `joe@layerv.ai` Enterprise account, stopped 2026-11-04), `compose.native.yaml`, `compose.production.yaml` + `compose.bootstrap.yaml`, and the legacy sandbox `compose.yaml`. **Never run `docker compose down` on any of these files.** They share one Compose project name, so `down` on one removes containers the others depend on. Use `stop` / `up -d` with the specific file. Do not delete their state directories.
 
-## Custom-domain blocker
+## Custom domain and email entry
 
-As tested on the Enterprise account (Sep 2026), the production API rejects binding the active custom domain to this native connector: `custom_domain is not supported for qURL Connector resources`. The fresh portal hostname passed DNS verification and is Active, but resource assignment still fails. This reproduces the rejection independently of the older dashboard hostname registered in staging. The domain is unbound. Sessions use temporary `qurl.site` addresses. The dashboard UI misleadingly exposes a selector for this unsupported operation. Keep the origin private; no inbound ports should be opened to work around this limitation.
+`dashboard.everhavencapital.com` is bound to the private resource on the publisher's personal account. The earlier September limitation on the Enterprise deployment is historical. On 3 December 2026, the owner API confirmed `private: true` and `consumer_access: {mode: "email_capture", version: 1}`; an unauthenticated browser showed the email entry form and verified dashboard domain. That policy repair did not repeat a full admitted-session test. Keep the origin private; no inbound web ports are required.
 
-## Investor demo content
+## Demo content and validation
 
-Everhaven Capital is a fictional real estate investment company sharing the Harbor House quarterly report with Maya Chen, an approved investor. Sign-in and approval are simulated by the public demo; LayerV access is real. The static application does not authenticate actual investors. The report includes property cash flow and an explicitly simplified pro rata investor distribution.
+Everhaven Ops shows fictional finances, deals and activity. Its admin controls are disabled. A fresh request to `healthz` checks the protected origin on arrival, every minute and on demand. A connection failure is not proof of expiry; checks continue and can recover. `check_protected_access` is the optional read-only WebMCP tool.
 
-Report tables are server-rendered HTML. `report.md`, `report.json` and `report.csv` provide the same fictional data through the protected route; never copy them to the public Netlify deployment. In-page JSON/download buttons fetch through the admitted session. `check_protected_access` and `read_investment_report` are optional WebMCP tools. Deployment links teach how to deploy LayerV for the operator's own resource, not how to duplicate the demo's simulated authentication.
+The public case study contains an explicitly requested screenshot of the fictional dashboard. Keep application source and the earlier `report.md`, `report.json` and `report.csv` downloads out of Netlify's public directory.
+
+Run `node --test tests/*.cjs`, `node --check dashboard/app.js` and `git diff --check` before updating the server checkout. Nginx serves the files directly; no connector restart or account change is needed for content updates.
